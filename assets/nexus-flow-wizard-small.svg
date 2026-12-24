@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"
+     preserveAspectRatio="xMidYMid meet" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0B0D10"/>
+      <stop offset="100%" stop-color="#040506"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="40%"  stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9EEF2"/>
+    </linearGradient>
+    <filter id="glowWide" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="glowTight" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <g id="mark">
+      <path fill-rule="evenodd" d="
+        M 128 384 L 152 372
+        C 172 322, 196 262, 214 214
+        C 222 192, 236 178, 252 178
+        C 268 178, 282 190, 292 210
+        L 330 286
+        C 336 298, 344 302, 350 294
+        C 358 284, 366 262, 374 238
+        L 392 156 L 414 144 L 388 260
+        C 380 292, 370 316, 356 332
+        C 344 346, 328 352, 312 348
+        C 296 344, 284 332, 274 312
+        L 236 236
+        C 230 224, 222 222, 216 234
+        C 198 280, 176 338, 156 382 Z"/>
+    </g>
+  </defs>
+
+  <rect width="300" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Mocniejsza, gęstsza siatka -->
+  <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 30 H300 M0 60 H300 M0 90 H300 M0 120 H300
+             M0 150 H300 M0 180 H300 M0 210 H300 M0 240 H300 M0 270 H300"/>
+    <path d="M30 0 V300 M60 0 V300 M90 0 V300 M120 0 V300
+             M150 0 V300 M180 0 V300 M210 0 V300 M240 0 V300 M270 0 V300"/>
+  </g>
+
+  <rect width="300" height="300" fill="url(#bgGlow)"/>
+
+  <!-- Logo idealnie na środku -->
+  <g transform="translate(150 150) scale(0.62) translate(-270 -260)">
+    <use href="#mark" fill="#FFFFFF" opacity="0.22" filter="url(#glowWide)"/>
+    <use href="#mark" fill="#FFFFFF" opacity="0.48" filter="url(#glowTight)"/>
+    <use href="#mark" fill="url(#markWhite)"/>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"
+     preserveAspectRatio="xMidYMid meet" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0B0D10"/>
+      <stop offset="50%"  stop-color="#111317"/>
+      <stop offset="100%" stop-color="#040506"/>
+    </linearGradient>
+
+    <!-- Mocniejsza poświata w tle -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="35%"  stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="markWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9EEF2"/>
+    </linearGradient>
+
+    <filter id="glowWide" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="glowTight" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <!-- Czysty znaczek (bez transformacji w środku) -->
+    <g id="mark">
+      <path fill-rule="evenodd" d="
+        M 128 384 L 152 372
+        C 172 322, 196 262, 214 214
+        C 222 192, 236 178, 252 178
+        C 268 178, 282 190, 292 210
+        L 330 286
+        C 336 298, 344 302, 350 294
+        C 358 284, 366 262, 374 238
+        L 392 156 L 414 144 L 388 260
+        C 380 292, 370 316, 356 332
+        C 344 346, 328 352, 312 348
+        C 296 344, 284 332, 274 312
+        L 236 236
+        C 230 224, 222 222, 216 234
+        C 198 280, 176 338, 156 382 Z"/>
+    </g>
+  </defs>
+
+  <!-- Tło -->
+  <rect width="800" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Mocniejsza, gęstsza siatka -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 40 H800 M0 80 H800 M0 120 H800 M0 160 H800
+             M0 200 H800 M0 240 H800 M0 280 H800"/>
+    <path d="M40 0 V300 M80 0 V300 M120 0 V300 M160 0 V300
+             M200 0 V300 M240 0 V300 M280 0 V300 M320 0 V300
+             M360 0 V300 M400 0 V300 M440 0 V300 M480 0 V300
+             M520 0 V300 M560 0 V300 M600 0 V300 M640 0 V300
+             M680 0 V300 M720 0 V300 M760 0 V300"/>
+  </g>
+
+  <!-- Poświata w tle -->
+  <rect width="800" height="300" fill="url(#bgGlow)"/>
+
+  <!-- LOGO + TEKST: całość wyśrodkowana w poziomie i pionie -->
+  <g transform="translate(400 150)">
+    <!-- Logo po lewej (skala + środek na -140, 0) -->
+    <g transform="translate(-230 0)">
+      <g transform="scale(0.58) translate(-270 -260)">
+        <use href="#mark" fill="#FFFFFF" opacity="0.20" filter="url(#glowWide)"/>
+        <use href="#mark" fill="#FFFFFF" opacity="0.45" filter="url(#glowTight)"/>
+        <use href="#mark" fill="url(#markWhite)"/>
+      </g>
+    </g>
+
+    <!-- Tekst po prawej -->
+    <g text-anchor="start" font-family="Segoe UI, Inter, Arial, sans-serif">
+      <text x="-70" y="-8" font-size="46" font-weight="700"
+            fill="#FFFFFF" letter-spacing="1">Nexus Flow</text>
+      <text x="-70" y="28" font-size="15" font-weight="500"
+            fill="#9CA3AF" letter-spacing="4">NARZĘDZIA · PRZEPŁYW · KONTROLA</text>
+      <rect x="-70" y="50" width="72" height="2" fill="#9CA3AF" opacity="0.6"/>
+    </g>
+  </g>
+</svg>
